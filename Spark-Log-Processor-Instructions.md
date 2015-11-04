@@ -1,5 +1,6 @@
 Compile:
 ```bash
+cd global_log/sparklogprocessor/
 mvn compile
 ```
 
