@@ -10,9 +10,15 @@ cd global_log/sparklogprocessor/
 mvn exec:java -e -Dexec.mainClass="edu.duke.globallog.sparklogprocessor.FlattenTaskMetrics" -Dexec.args="hdfs://master:9000/sparkEventLog/application_1446415553019_0008_1"
 ```
 
-Run ApplicationHeapUsagePlotter to parse custom logs created by instrumenting Spark's Executor backend using JMX. The program generates plots showing memory heap usage on each Spark executor.
+Run HeapUsageCPUPlotter to parse custom logs created by instrumenting Spark's Executor backend. The instrumentation collects GC memory pool usage, offheap memory usage, RSS memory, and CPU usage. The program generates plots showing resource usage on each Spark executor.
 ```bash
 cd ~/global_log/sparklogprocessor/;
-mvn exec:java -e -Dexec.mainClass="edu.duke.globallog.sparklogprocessor.ApplicationHeapUsagePlotter" -Dexec.args="~/heap-logs/application_1446415553019_0009"
+mvn exec:java -e -Dexec.mainClass="edu.duke.globallog.sparklogprocessor.HeapUsageCPUPlotter" -Dexec.args="~/heap-logs/application_1446415553019_0009"
+```
+
+Run MemoryCPUPlotter to parse custom logs created by instrumenting Spark's Executor backend. The instrumentation collects RSS memory and CPU usage for Spark executor, DataNode, and NodeManager processes. The program generates plots showing resource usage on each Spark executor.
+```bash
+cd ~/global_log/sparklogprocessor/;
+mvn exec:java -e -Dexec.mainClass="edu.duke.globallog.sparklogprocessor.MemoryCPUPlotter" -Dexec.args="~/heap-logs/application_1446415553019_0009"
 ```
 Please refer to project sparkMemoryProfiler under global_log for more details on the instrumentation.
