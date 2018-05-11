@@ -21,4 +21,12 @@ Run MemoryCPUPlotter to parse custom logs created by instrumenting Spark's Execu
 cd ~/global_log/sparklogprocessor/;
 mvn exec:java -e -Dexec.mainClass="edu.duke.globallog.sparklogprocessor.MemoryCPUPlotter" -Dexec.args="~/heap-logs/application_1446415553019_0009"
 ```
+
+Test clustering of metrics using the program `TestRelM`. The command line arguments include: 
+1. **mode** -> <single, stage, config>,
+2. **directory** -> path to store results at
+```bash
+cd ~/global_log/sparklogprocessor/;
+mvn exec:java -e -Dexec.cleanupDaemonThreads=false -Dexec.mainClass="edu.duke.globallog.sparklogprocessor.TestRelM" -Dexec.args="config config-results"
+```
 Please refer to project sparkMemoryProfiler under global_log for more details on the instrumentation.
