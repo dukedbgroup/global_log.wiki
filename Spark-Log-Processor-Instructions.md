@@ -22,6 +22,17 @@ cd ~/global_log/sparklogprocessor/;
 mvn exec:java -e -Dexec.mainClass="edu.duke.globallog.sparklogprocessor.MemoryCPUPlotter" -Dexec.args="~/heap-logs/application_1446415553019_0009"
 ```
 
+Apply white box model to recommend a configuration. Arguments are:
+1. **appId** of the profiled application
+2. **maxCores** used in the profiled application
+3. **NewRatio** used in the profiled application
+4. **CacheHitRatio** observed in the profiled application (optional)
+5. **DataSpillageFraction** observed in the profiled application (optional)
+```
+cd ~/global_log/sparklogprocessor/;
+mvn exec:java -Dexec.cleanupDaemonThreads=false -e -Dexec.mainClass="edu.duke.globallog.sparklogprocessor.SimpleWhiteBoxModel" -Dexec:args="application_1537883326010_1183 2 2 0.77 1"
+```
+
 Test clustering of metrics using the program `TestRelM`. The command line arguments include: 
 1. **mode** -> <single, stage, config>,
 2. **directory** -> path to store results at
